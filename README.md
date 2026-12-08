@@ -54,6 +54,24 @@ pdf2md -i scan.pdf -o scan.md -ocr always -lang ind+eng
 Text is extracted with MuPDF's `mutool`. Without it, a pure Go backend is used
 (`-backend native`), which handles fewer PDFs. Run `pdf2md -h` for all flags.
 
+## img2text
+
+Transcribe the text in a folder of images, including handwriting, with a local
+vision model served by [Ollama](https://ollama.com). `image1.jpg` becomes
+`image1.txt`. Reads jpg, png, gif, bmp, tiff and webp.
+
+```shell
+ollama pull qwen2.5vl:7b
+
+go run ./cmd/img2text -i input/images                  # writes output/img2text/
+go run ./cmd/img2text --input scans/ --output texts/
+```
+
+Existing outputs are skipped unless `-overwrite` is set. Images with the same
+base name (`a.jpg`, `a.png`) are written to `a.txt` and `a.png.txt`. Use
+`-model` for another vision model and `-host` (or `OLLAMA_HOST`) for another
+server. Check the output: handwriting is often misread.
+
 ## rmbg
 
 Remove the background from images with a local ONNX segmentation model. Runs
