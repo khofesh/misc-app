@@ -6,6 +6,8 @@ import (
 	"image/color"
 	"image/png"
 	"testing"
+
+	"github.com/khofesh/misc-app/internal/exif"
 )
 
 func TestPreprocessLayoutAndNormalization(t *testing.T) {
@@ -68,7 +70,7 @@ func TestApplyOrientation(t *testing.T) {
 
 	// Orientation 6 rotates 90° clockwise: the top-left pixel moves to the
 	// top-right, and the source left column becomes the output top row.
-	got := applyOrientation(img, 6)
+	got := exif.Apply(img, 6)
 	if got.Bounds().Dx() != 1 || got.Bounds().Dy() != 2 {
 		t.Fatalf("bounds = %v, want 1x2", got.Bounds())
 	}

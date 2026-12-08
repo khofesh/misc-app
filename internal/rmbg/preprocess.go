@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"image"
 
+	"github.com/khofesh/misc-app/internal/exif"
 	"golang.org/x/image/draw"
 	_ "golang.org/x/image/webp" // register the webp decoder
 )
@@ -17,8 +18,8 @@ func Decode(data []byte) (image.Image, error) {
 		return nil, fmt.Errorf("decoding image: %w", err)
 	}
 	if format == "jpeg" {
-		if o := jpegOrientation(data); o > 1 {
-			img = applyOrientation(img, o)
+		if o := exif.Orientation(data); o > 1 {
+			img = exif.Apply(img, o)
 		}
 	}
 	return img, nil

@@ -61,6 +61,11 @@ run/rmbg:
 run/pdf2md:
 	go run ./cmd/pdf2md -i input/sample.pdf -o output/sample.md -v
 
+## run/img2text: transcribe the images in input/images (needs ollama)
+.PHONY: run/img2text
+run/img2text:
+	go run ./cmd/img2text -i input/images
+
 # ==================================================================================== #
 # BUILD DEBUG
 # ==================================================================================== #
@@ -106,6 +111,12 @@ build/debug/rmbg:
 build/debug/pdf2md:
 	@echo 'Building cmd/pdf2md...'
 	go build -gcflags=all="-N -l" -o=./bin/pdf2md-debug ./cmd/pdf2md
+
+## build/debug/img2text: build the cmd/img2text application with debugging flags enabled
+.PHONY: build/debug/img2text
+build/debug/img2text:
+	@echo 'Building cmd/img2text...'
+	go build -gcflags=all="-N -l" -o=./bin/img2text-debug ./cmd/img2text
 
 # ==================================================================================== #
 # BUILD 

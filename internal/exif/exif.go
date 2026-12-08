@@ -1,13 +1,15 @@
-package rmbg
+// Package exif reads and applies the EXIF orientation of JPEG images.
+package exif
 
 import (
 	"encoding/binary"
 	"image"
+	"image/draw"
 )
 
-// jpegOrientation returns the EXIF orientation (1..8) of a JPEG, or 1 if none
+// Orientation returns the EXIF orientation (1..8) of a JPEG, or 1 if none
 // is present or the EXIF data is malformed.
-func jpegOrientation(data []byte) int {
+func Orientation(data []byte) int {
 	if len(data) < 4 || data[0] != 0xFF || data[1] != 0xD8 {
 		return 1
 	}
@@ -86,8 +88,8 @@ func exifOrientation(b []byte) int {
 	return 0
 }
 
-// applyOrientation rotates/flips img according to the EXIF orientation value.
-func applyOrientation(img image.Image, orientation int) image.Image {
+// Apply rotates/flips img according to the EXIF orientation value.
+func Apply(img image.Image, orientation int) image.Image {
 	if orientation <= 1 || orientation > 8 {
 		return img
 	}
@@ -97,7 +99,8 @@ func applyOrientation(img image.Image, orientation int) image.Image {
 		w, h = h, w
 	}
 	dst := image.NewNRGBA(image.Rect(0, 0, w, h))
-	src := toNRGBA(img)
+	src := image.NewNRGBA(b)
+	draw.Draw(src, b, img, b.Min, draw.Src)
 	for y := 0; y < h; y++ {
 		for x := 0; x < w; x++ {
 			var sx, sy int
